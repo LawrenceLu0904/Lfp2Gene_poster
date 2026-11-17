@@ -1,0 +1,256 @@
+% LFP2Gene -- NeurIPS 2026 Brain & Body Foundation Models workshop poster
+% Layout: Gemini beamerposter theme (https://github.com/anishathalye/gemini) with the NYU colour theme,
+% taken from the LFPformer poster template (github.com/subro608/lfpformer_poster).
+% Every figure, number and claim comes from the camera-ready paper
+% (NeurIPs-Workshop/LFP2GENE_workshop_final.tex, figures in Main-Camera-ready-figures/); see README.md.
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+\usepackage[size=custom, width=120, height=80, scale=1.1]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{cam}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{anyfontsize}
+\usepackage{qrcode}
+
+\setbeamerfont{itemize/enumerate body}{parent=normal text}
+\setbeamerfont{itemize/enumerate subbody}{parent=normal text}
+\setbeamerfont{block title}{family=\Raleway, series=\geminititleseries, size=\LARGE}
+\setbeamerfont{block body}{family=\sffamily, size=\normalsize}
+\setbeamerfont{normal text}{family=\sffamily, size=\normalsize}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Figure colours (BrainBodyFM_workshop2026/figures/style.py INPUT_COLOR)
+\definecolor{encoder}{HTML}{EB6834}
+\definecolor{logpsd}{HTML}{1BAF7A}
+\newcommand{\ENC}{\textcolor{encoder}{\textbf{encoder}}}
+\newcommand{\PSD}{\textcolor{logpsd}{\textbf{log-PSD}}}
+\newcommand{\LG}{\textbf{LFP2Gene}}
+
+% QR code with an icon and label underneath: {icon}{label}{url}{short url}
+\newcommand{\qrpanel}[4]{%
+  \begin{minipage}[t]{0.32\linewidth}\centering
+    \qrcode[height=3.2cm]{#3}\\[0.6ex]
+    \raisebox{-0.25em}{\includegraphics[height=1.3em]{logos/icons/#1.pdf}}~\textbf{#2}\\[-0.2ex]
+    {\scriptsize #4}
+  \end{minipage}}
+
+% ====================
+% Lengths: 4 columns
+% (N+1)*sepwidth + N*colwidth = paperwidth
+% ====================
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.012\paperwidth}
+\setlength{\colwidth}{0.235\paperwidth}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% ====================
+% Title
+% ====================
+\title{{\fontsize{64pt}{76pt}\selectfont LFP2Gene: Recovering Local Molecular Composition from Local Field Potentials}}
+
+\author{{\fontsize{27pt}{32pt}\selectfont
+  Ping-Jung Lu\textsuperscript{1},
+  Subhrajit Dey\textsuperscript{1},
+  Visweswar Sirish Parupudi\textsuperscript{1},
+  Erdem Varol\textsuperscript{1,2}}}
+
+\institute{{\fontsize{23pt}{28pt}\selectfont
+  \textsuperscript{1}Department of Computer Science, New York University \quad
+  \textsuperscript{2}Neuroscience Institute, NYU Grossman School of Medicine}}
+
+% ====================
+% Footer
+% ====================
+\footercontent{
+  \makebox[0pt][l]{\href{mailto:pl2820@nyu.edu}{pl2820@nyu.edu}}
+  \hfill
+  \makebox[0pt]{\textbf{NeurIPS 2026 Workshop on Brain \& Body Foundation Models}}
+  \hfill
+  \makebox[0pt][r]{Encoder: \href{https://www.neuroinformaticslab.com/lfpformer}{neuroinformaticslab.com/lfpformer}}
+}
+
+% ====================
+% Logos
+% ====================
+\logoleft{\includegraphics[height=5.5cm]{logos/NYU_neuroinfo_logo.png}}
+\logoright{\includegraphics[height=5.5cm]{logos/NYU_langone.png}}
+
+% ====================
+% Body
+% ====================
+\begin{document}
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+% ------------------------------------------------------------------ column 1
+\begin{column}{\colwidth}
+
+\begin{block}{Overview}
+  \textbf{Question.} Local field potentials (LFPs) arise from the currents of the cells around an electrode. Do representations learned from LFP carry information about the genes those cells express?
+
+  \textbf{Obstacle.} No dataset measures LFP and spatial transcriptomics in the same animal, and a model that only recognised a channel's region would already predict regional gene expression without any information about the local cells.
+
+  \textbf{Approach.} IBL Neuropixels channels and Allen MERFISH cells share CCFv3 coordinates. We pair each channel with the atlas cells within 400~µm, decode their mean expression from a frozen pre-trained LFP encoder in held-out mice, and use CCA and PLS to test what LFP shares with gene expression beyond region identity.
+
+  \textbf{Findings.} The encoder predicts atlas gene expression better than spectral features and encoders trained on the genes, mostly through regional signatures. After region means are removed, it still shares more structure with gene expression than the power spectrum does.
+\end{block}
+
+\begin{block}{Method}
+  \centering
+  \includegraphics[width=\linewidth]{figures/lfp2gene_pipeline.pdf}
+  \raggedright
+
+  \vspace{0.5ex}
+  \textbf{Targets.} Mean log expression of 1,122 genes over the cells of four Zhuang-ABCA MERFISH brains within 400~µm of each channel, plus cell-type proportions at five taxonomy levels. The target describes the typical tissue at that coordinate, not the recorded mouse.
+
+  \textbf{Encoder.} LFPformer (wav2vec~2.0 large, 1024-d), trained from the speech checkpoint on LFP from 76 mice with a masked contrastive loss and a channel-distance loss from manipulator coordinates. It never sees genes, cell types or test recordings, and stays frozen.
+
+  \textbf{Decoder.} An MLP ($1024 \to 256 \to 1{,}122$) maps each channel's embedding, averaged over its 3-s windows, to the genes. Trained on 178,612 channels from 104 mice; tested on 33,633 channels in 276 regions from 34 held-out mice.
+
+  \textbf{Metrics.} \emph{Global~$r$}: median over genes of the correlation across test channels, dominated by which genes mark which regions. \emph{Local~$r$}: the same after removing each Allen region's mean, so it measures variation within regions.
+\end{block}
+
+\end{column}
+\separatorcolumn
+
+% ------------------------------------------------------------------ column 2
+\begin{column}{\colwidth}
+
+\begin{block}{Decoding Local Gene Expression}
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_metrics.pdf}
+  \raggedright
+  \vspace{-1ex}
+  \begin{itemize}
+    \item The pre-trained \ENC{} reaches global $r$ \textbf{0.608}, against 0.455 for gradient-boosted regression on the \PSD{} and 0.528 for the best encoder trained on the genes (AnyNet).
+    \item The same architecture reaches 0.483 with random weights and 0.412 from the speech checkpoint, so the gain comes from pretraining on LFP.
+    \item Local $r$ is only 0.092, although the target varies reproducibly within regions (split-half 0.78 at 400~µm). The encoder recovers regional signatures far better than variation within a region, and accuracy falls as the radius shrinks.
+  \end{itemize}
+\end{block}
+
+\begin{block}{All Representations Compared}
+  \centering
+  \small
+  \begin{tabular}{llccc}
+    \toprule
+    Representation & Encoder training & Global $r$ & Local $r$ & $R^2$ \\
+    \midrule
+    \textbf{\LG{}, MLP}    & LFP + manipulator & \textbf{0.608} & \textbf{0.092} & \textbf{0.358} \\
+    \textbf{\LG{}, linear} & LFP + manipulator & \textbf{0.588} & \textbf{0.080} & \textbf{0.335} \\
+    AnyNet                         & gene-supervised   & 0.528 & 0.073 & 0.267 \\
+    ViT                            & gene-supervised   & 0.494 & 0.059 & 0.233 \\
+    \LG{} architecture             & random weights    & 0.483 & 0.050 & 0.225 \\
+    HistGBM on log PSD             & none              & 0.455 & 0.043 & 0.195 \\
+    \LG{} architecture             & speech only       & 0.412 & 0.032 & 0.159 \\
+    Ridge on band power            & none              & 0.309 & 0.029 & 0.087 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1ex}
+  \raggedright\footnotesize
+  1,122 genes within 400~µm of each test channel; $R^2$ is the median over genes. Gene-supervised encoders were trained on the genes and then frozen; every encoder is read out by the same decoder.
+\end{block}
+
+\end{column}
+\separatorcolumn
+
+% ------------------------------------------------------------------ column 3
+\begin{column}{\colwidth}
+
+\begin{block}{One Held-Out Insertion}
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/fig_insertion_53b58cc3_table1.pdf}
+  \raggedright
+  \vspace{-1ex}
+  \begin{itemize}
+    \item A probe through 11 regions of a held-out mouse: predictions follow the atlas profile along the shank ($r = 0.68$ Padi2, 0.80 Ntrk3, 0.86 Pvalb).
+  \end{itemize}
+\end{block}
+
+\begin{block}{Structure Shared with Genes}
+  \centering
+  \includegraphics[width=0.94\linewidth]{figures/fig_cca_cubes_stacked.pdf}
+  \raggedright
+  \vspace{-1ex}
+  \begin{itemize}
+    \item CCA on 50 principal components per side, fit on training mice, scored on held-out ones. First six correlations: \ENC{} 0.87, 0.83, 0.84, 0.71, 0.65, 0.60; \PSD{} 0.77, 0.75, 0.70, 0.54, 0.38, 0.38. PLS and cell-type composition agree.
+    \item True CCF coordinates reach 0.97, 0.94, 0.87. The target is an atlas lookup of position, so high correlations alone do not show molecular information beyond location. CCA and PLS recover the same five-dimensional subspace.
+  \end{itemize}
+\end{block}
+
+\begin{block}{Removing Brain-Region Identity}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Input & Decoding $R^2$ & CCA & CCA, region mean removed \\
+    \midrule
+    Region label only        & 0.688 & 0.863 & --- \\
+    Region label + \ENC{}    & 0.696 & 0.779\textsuperscript{a} & \textbf{0.382} \\
+    Region label + \PSD{}    & 0.693 & 0.628\textsuperscript{a} & 0.282 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5ex}
+  {\footnotesize \textsuperscript{a}LFP alone. CCA: mean of the first five held-out correlations; region labels come from histology.}
+  \raggedright
+  \begin{itemize}
+    \item The region label alone beats every LFP input. With region means removed, the encoder still shares more structure with gene expression than the spectrum (cell-type subclass: 0.375 vs 0.251), although this residual still contains position within regions.
+  \end{itemize}
+\end{block}
+
+\end{column}
+\separatorcolumn
+
+% ------------------------------------------------------------------ column 4
+\begin{column}{\colwidth}
+
+\begin{block}{What the Shared Components Contain}
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/fig3_interpret.pdf}
+  \raggedright
+  \vspace{-1ex}
+  \begin{itemize}
+    \item Leading components contrast whole brain systems: CCA~1 separates hindbrain and cerebellar granule cells from cortical interneurons.
+    \item Spectrally they follow broadband power; none matches a single rhythm such as theta or gamma.
+    \item With region means removed, they contrast finer cell types such as hippocampal-subfield supertypes, with weaker spectral correlations ($|r| \le 0.4$).
+  \end{itemize}
+\end{block}
+
+\begin{block}{Conclusions and Limitations}
+  \begin{itemize}
+    \item A pre-trained LFP encoder predicts atlas gene expression in held-out mice better than spectral features and gene-supervised encoders; the gain requires training it on LFP.
+    \item Most of what it recovers is regional, and a linear decoder nearly matches the MLP (0.588 vs 0.608), so finer recovery more likely needs representations with finer spatial detail.
+    \item The target is an atlas lookup of position, so we cannot separate molecular information from fine-scale anatomy. Within that limit, the encoder retains information about the local molecular environment beyond region identity.
+  \end{itemize}
+\end{block}
+
+\begin{block}{Encoder, Code and Acknowledgements}
+  \centering
+  {\small Our encoder is LFPformer (Dey et al., NeurIPS 2026)}\\[0.6ex]
+  \qrpanel{globe}{Website}{https://www.neuroinformaticslab.com/lfpformer}{neuroinformaticslab.com/lfpformer}\hfill
+  \qrpanel{github}{GitHub}{https://github.com/neuroinfolab/LFPformer}{neuroinfolab/LFPformer}\hfill
+  \qrpanel{huggingface}{Hugging Face}{https://huggingface.co/Shubhronyu}{huggingface.co/Shubhronyu}
+  % Lfp2Gene's own links, once github.com/LawrenceLu0904/Lfp2Gene and its Pages site are public:
+  % \qrpanel{github}{Code}{https://github.com/LawrenceLu0904/Lfp2Gene}{LawrenceLu0904/Lfp2Gene}
+
+  \vspace{0.8ex}
+  \raggedright\footnotesize
+  Supported by NIMH R00MH128772 and the NYU Google Cloud Platform for Research Grants Program (GCP Research Award RD157). We thank NYU High Performance Computing.\\[0.4ex]
+  Dey et al., LFPformer, NeurIPS 2026 $\cdot$ He et al., NeurIPS 2025 $\cdot$ Baevski et al., wav2vec 2.0, NeurIPS 2020 $\cdot$ Zhang et al., Nature 2023 $\cdot$ Yao et al., Nature 2023 $\cdot$ Wang et al., Cell 2020 $\cdot$ IBL, eLife 2021 $\cdot$ Wang, B\'e\"ique \& Naud, bioRxiv 2025.
+\end{block}
+
+\end{column}
+\separatorcolumn
+\end{columns}
+\end{frame}
+\end{document}
