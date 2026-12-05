@@ -156,7 +156,7 @@
 
 \begin{block}{Decoding Local Gene Expression}
   \centering
-  \includegraphics[width=0.86\linewidth, trim=0 152bp 0 0, clip]{figures/fig2_metrics.pdf}
+  \includegraphics[width=0.855\linewidth, trim=0 152bp 0 0, clip]{figures/fig2_metrics.pdf}
   \raggedright
   \vspace{-1.6ex}
   \begin{itemize}
@@ -183,9 +183,13 @@
     \bottomrule
   \end{tabular}
 
-  \vspace{0.4ex}
   \raggedright\footnotesize
-  1,122 genes, 400~µm; $R^2$: median over genes; every encoder frozen, same decoder.
+  1,122 genes, 400~µm; $R^2$: median over genes; every encoder frozen, same decoder.\par
+  \normalsize
+  \begin{itemize}
+    \item AnyNet and ViT are trained end to end on the genes; our encoder never sees them and is still 0.080 higher.
+    \item Random weights already give 0.483; pretraining on LFP adds 0.125, and the speech checkpoint it starts from gives only 0.412.
+  \end{itemize}
 \end{block}
 
 \end{column}
