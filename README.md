@@ -1,29 +1,46 @@
-# LFP2Gene: NeurIPS 2026 Brain & Body Foundation Models workshop poster
+# LFP2Gene: NeurIPS 2026 Workshop on Foundation Models for the Brain and Body poster
 
-Poster for **LFP2Gene: Recovering Local Molecular Composition from Local Field Potentials**.
+Poster for **LFP2Gene: Recovering Local Molecular Composition from Local Field Potentials**
+(Sydney, Saturday 12 December 2026, Hall 1; poster sessions 10:40-12:00 and 15:30-17:00).
 
 ![poster preview](poster_preview.png)
 
-- `poster.tex`: poster source (120 × 80 cm landscape, 4 columns)
-- `poster.pdf`: compiled poster
+- `poster.tex`: poster source, **61 × 85 cm portrait** (2 columns + a QR strip)
+- `poster.pdf`: compiled poster (page size checked: 61.0 × 85.0 cm)
 - `figures/`: the camera-ready paper's figures, copied unchanged as vector PDFs from
-  `NeurIPs-Workshop/Main-Camera-ready-figures/`
+  `NeurIPs-Workshop/Main-Camera-ready-figures/`, plus three poster figures (`poster_*.pdf`, below)
 - `logos/`, `fonts/Roboto/`, `beamertheme*.sty`, `Makefile`: from the LFPformer poster template
   (github.com/subro608/lfpformer_poster)
 
-Every number and claim is taken from the camera-ready paper (`NeurIPs-Workshop/LFP2GENE_workshop_final.tex`):
-Table 1 (all representations), Table 2 (region label), Sections 3.1 to 3.4 and Figures 1 to 3, Supp. Figs (insertion, CCA on the brain).
+## Size
 
-| Block | Figure file | Paper source |
+NeurIPS 2026 workshop posters: "61 cm (W) × 85 cm (H) Portrait format", and "Do not print your poster larger than
+what is listed here" ([neurips.cc/Conferences/2026/PosterInstructions](https://neurips.cc/Conferences/2026/PosterInstructions),
+read 2026-12-05). The first version (commit `05bfad4`, `git show 05bfad4:poster.tex`) was 120 × 80 cm landscape
+and has been replaced. The venue's own print ordering for Sydney closed on 16 November, so print it elsewhere at
+61 × 85 cm, 100% scale (no "fit to page" on a larger sheet).
+
+## Content
+
+Left column: the camera-ready paper (`NeurIPs-Workshop/LFP2GENE_workshop_final.tex`). Right column: three results
+from after the paper, chosen with the advisor on 2026-12-05. Paper Figure 3, the CCA tables (Table 2) and the
+supplementary insertion / CCA-on-the-brain figures are left out for space; the CCA result is one sentence.
+
+| Block | Figure file | Source |
 |---|---|---|
-| Method | `lfp2gene_pipeline.pdf` | Fig. 1 |
-| Decoding local gene expression | `fig2_metrics.pdf` | Fig. 2 |
-| All representations compared | (table) | Table 1 |
-| One held-out insertion | `fig_insertion_53b58cc3_table1.pdf` | Supp. Fig. (insertion) |
-| Structure shared with genes | `fig_cca_cubes_stacked.pdf` | Supp. Fig. (CCA components on the brain) |
-| Removing brain-region identity | (table) | Table 2 |
-| What the shared components contain | `fig3_interpret.pdf` | Fig. 3 |
-| spare | `cca_pls_matrices.pdf` | Supp. Fig. (CCA/PLS matrices) |
+| Overview, Method | `lfp2gene_pipeline.pdf` | paper Fig. 1, Sections 1-2 |
+| Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3; CCA numbers from Table 2 |
+| All Representations Compared | (table) | paper Table 1 |
+| NEW Accuracy Against Sphere Radius | `poster_radius.pdf` | `lfp2gene/lab/2026-11-23_location_baseline/` (D13 / D14) |
+| NEW Scaling With Training Compute | `poster_compute.pdf` | `lfp2gene/lab/2026-11-25_training_flops/` (D15) |
+| NEW Correcting a Registration Error | `poster_regerror.pdf` | `lfp2gene/lab/2026-11-25_lfp_addon_replica/` (D16, experiment 4) |
+| Conclusions | | paper + the three new results |
+
+The three `poster_*.pdf` figures are re-plots of saved numbers (nothing refit), made by
+`lfp2gene/lab/2026-12-05_poster_figures/make_poster_figs.py` in the paper's colours and sized for one poster
+column; every plotted value is in that folder's `figs/poster_numbers.csv`. The new results differ from the paper's
+setting: 477 genes shared by Zhuang-ABCA and Allen WMB, embeddings from whole recordings, base (95M) and large
+(318M) ManipDistc encoders; the poster says so in the first new block.
 
 ## Build
 
@@ -37,10 +54,9 @@ Overleaf: upload the folder and choose XeLaTeX (Menu → Settings → Compiler) 
 
 ## Open items
 
-- QR codes point to the LFPformer encoder (website, GitHub, Hugging Face). Lfp2Gene's own repo and Pages site
-  returned 404 on 2026-11-16; a commented `\qrpanel` line in the last block is ready for when they are public.
-- Check the workshop's poster size and orientation; the template's 120 × 80 cm landscape is kept.
-- Footer workshop name: "NeurIPS 2026 Workshop on Brain & Body Foundation Models" (check the official wording).
+- QR codes point to the LFPformer encoder (website, GitHub, Hugging Face). Lfp2Gene's own repo still returns 404
+  (2026-12-05); a commented `\qrpanel` line in the QR strip is ready for when it is public. The project page
+  (lawrencelu0904.github.io/Lfp2Gene-page) is live and could take a QR code instead.
 
 ## Credits
 
