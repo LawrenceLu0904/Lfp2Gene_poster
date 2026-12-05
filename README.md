@@ -23,9 +23,9 @@ and has been replaced. The venue's own print ordering for Sydney closed on 16 No
 ## Content
 
 Left column: the camera-ready paper (`NeurIPs-Workshop/LFP2GENE_workshop_final.tex`). Right column: the paper's
-CCA / PLS components on the brain (supplementary, encoder), then two results from after the paper, chosen with the advisor on 2026-12-05. A
-third new result (correcting a registration error) was dropped as too weak. Paper Figure 3, Table 2 and the
-supplementary insertion / CCA-on-the-brain figures are left out for space.
+Figure 3 (CCA components), then two results from after the paper, chosen with the advisor on 2026-12-05. A third
+new result (correcting a registration error) was dropped as too weak. Table 2 and the supplementary figures are left
+out for space.
 
 | Block | Figure file | Source |
 |---|---|---|
@@ -33,7 +33,7 @@ supplementary insertion / CCA-on-the-brain figures are left out for space.
 | From LFPformer to LFP2Gene | `lfp2gene_new.pdf` (repo root) | Lawrence's combined architecture figure (2026-12-05): (a) CCF bridge, (b) LFPformer, (c) MLP decoder; text from the paper's Section 2 and appendix "Pretraining details" |
 | Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3 |
 | All Representations Compared | (table) | paper Table 1 |
-| Structure Shared with Genes | `poster_brainmaps.pdf` | paper supp. figures (CCA / PLS components on the brain), encoder only: CCA 1-5 over the matching PLS components (1, 3, 2, 6, 4, sign-matched), same cube scores; CCF and region-removed numbers from Section 3 / Table 2 |
+| Structure Shared with Genes | `fig3_interpret.pdf` | paper Fig. 3, unchanged (95% of the column width); CCF and region-removed numbers from Section 3 / Table 2 |
 | Accuracy Against Sphere Radius | `poster_radius.pdf` | `lfp2gene/lab/2026-11-23_location_baseline/` (D13 / D14) |
 | Scaling With Training Compute | `poster_compute.pdf` | `lfp2gene/lab/2026-11-25_training_flops/` (D15) |
 | Conclusions | | paper + the two new results |

@@ -166,24 +166,22 @@
 
 \begin{block}{Structure Shared with Genes}
   \centering
-  \includegraphics[width=\linewidth]{figures/poster_brainmaps.pdf}
+  \includegraphics[width=0.95\linewidth]{figures/fig3_interpret.pdf}
   \raggedright
-  \vspace{-1.6ex}
+  \vspace{-1.2ex}
   \begin{itemize}
-    \item The encoder's first five CCA components and the matching PLS ones, held-out mice: where probes sample the brain, LFP scores follow gene scores.
-    \item The \ENC{} exceeds the \PSD{} on every component (CCA 0.87--0.65 vs 0.77--0.38), but true CCF coordinates reach 0.97, 0.94, 0.87; with region means removed, 0.38 vs 0.28.
+    \item First five CCA components (encoder vs 1,122 genes, held-out mice): they contrast whole brain systems (d), LFP scores (b) follow gene scores (c), and the spectral link is mostly broadband power (a). The \ENC{} beats the \PSD{} on every component, but true CCF coordinates reach 0.97, 0.94, 0.87; with region means removed, 0.38 vs 0.28.
   \end{itemize}
 \end{block}
 
 \begin{block}{Accuracy Against Sphere Radius}
-  {\footnotesize New since the paper: 477 genes shared by both atlases, whole-recording embeddings, base (95M) and large (318M) encoders, 34 held-out mice; bars: middle 95\% of reshuffles of the mice.\par}
+  {\footnotesize Since the paper: 477 shared genes, whole recordings, base 95M / large 318M encoders; bars: 95\% of mouse reshuffles.\par}
   \centering
   \includegraphics[width=\linewidth]{figures/poster_radius.pdf}
   \raggedright
   \vspace{-1.6ex}
   \begin{itemize}
-    \item The base encoder reaches 64--79\% of a second MERFISH atlas (Allen WMB, read at the same position) in global $r$, but only 17--22\% in local $r$.
-    \item Position alone (linear in AP, DV, ML) is far below the LFP in global $r$ (0.35 vs 0.59--0.61 at 400~µm) and about level with it in local $r$.
+    \item The base encoder reaches 64--79\% of a second MERFISH atlas in global $r$ but only 17--22\% in local $r$; position alone is far below it in global $r$ (0.35 vs 0.59--0.61 at 400~µm) and level in local $r$.
   \end{itemize}
 \end{block}
 
@@ -199,9 +197,9 @@
 
 \begin{block}{Conclusions}
   \begin{itemize}
-    \item A pre-trained LFP encoder predicts atlas gene expression in held-out mice better than spectral features, gene-supervised encoders and position alone; the gain requires pretraining on LFP.
-    \item Most of what it recovers is regional: local $r$ stays far below a second atlas brain, although it rises with training compute.
-    \item The target is an atlas lookup of position, so molecular information and fine-scale anatomy cannot be separated; within that limit, the encoder carries local molecular information beyond region identity.
+    \item A pre-trained LFP encoder predicts atlas gene expression in held-out mice better than spectral features, gene-supervised encoders and position alone.
+    \item Most of it is regional: local $r$ stays far below a second atlas, though it rises with training compute.
+    \item The target is an atlas lookup of position, so molecular information and fine-scale anatomy cannot be separated.
   \end{itemize}
 \end{block}
 
