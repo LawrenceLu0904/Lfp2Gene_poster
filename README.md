@@ -56,9 +56,9 @@ Overleaf: upload the folder and choose XeLaTeX (Menu → Settings → Compiler) 
 
 ## Open items
 
-- QR codes point to the LFPformer encoder (website, GitHub, Hugging Face). Lfp2Gene's own repo still returns 404
-  (2026-12-05); a commented `\qrpanel` line in the QR strip is ready for when it is public. The project page
-  (lawrencelu0904.github.io/Lfp2Gene-page) is live and could take a QR code instead.
+- QR codes: Website = the project page (lawrencelu0904.github.io/Lfp2Gene-page, since 2026-12-05); GitHub and
+  Hugging Face = LFPformer's code and weights. All three decoded from the PDF and checked. Lfp2Gene's own code
+  repo still returns 404; a commented `\qrpanel` line in the QR strip is ready for when it is public.
 
 ## Credits
 
