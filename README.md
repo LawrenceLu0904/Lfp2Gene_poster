@@ -22,21 +22,22 @@ and has been replaced. The venue's own print ordering for Sydney closed on 16 No
 
 ## Content
 
-Left column: the camera-ready paper (`NeurIPs-Workshop/LFP2GENE_workshop_final.tex`). Right column: three results
-from after the paper, chosen with the advisor on 2026-12-05. Paper Figure 3, the CCA tables (Table 2) and the
-supplementary insertion / CCA-on-the-brain figures are left out for space; the CCA result is one sentence.
+Left column: the camera-ready paper (`NeurIPs-Workshop/LFP2GENE_workshop_final.tex`). Right column: the paper's
+CCA / PLS figure (supplementary), then two results from after the paper, chosen with the advisor on 2026-12-05. A
+third new result (correcting a registration error) was dropped as too weak. Paper Figure 3, Table 2 and the
+supplementary insertion / CCA-on-the-brain figures are left out for space.
 
 | Block | Figure file | Source |
 |---|---|---|
 | Overview, Method | `lfp2gene_pipeline.pdf` | paper Fig. 1, Sections 1-2 |
-| Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3; CCA numbers from Table 2 |
+| Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3 |
 | All Representations Compared | (table) | paper Table 1 |
+| Structure Shared with Genes | `poster_ccapls.pdf` | paper supp. figure (CCA / PLS matrices), redrawn in one row from the same projections; CCF and region-removed numbers from Section 3 / Table 2 |
 | NEW Accuracy Against Sphere Radius | `poster_radius.pdf` | `lfp2gene/lab/2026-11-23_location_baseline/` (D13 / D14) |
 | NEW Scaling With Training Compute | `poster_compute.pdf` | `lfp2gene/lab/2026-11-25_training_flops/` (D15) |
-| NEW Correcting a Registration Error | `poster_regerror.pdf` | `lfp2gene/lab/2026-11-25_lfp_addon_replica/` (D16, experiment 4) |
 | Conclusions | | paper + the three new results |
 
-The three `poster_*.pdf` figures are re-plots of saved numbers (nothing refit), made by
+The `poster_*.pdf` figures are re-plots of saved numbers (nothing refit), made by
 `lfp2gene/lab/2026-12-05_poster_figures/make_poster_figs.py` in the paper's colours and sized for one poster
 column; every plotted value is in that folder's `figs/poster_numbers.csv`. The new results differ from the paper's
 setting: 477 genes shared by Zhuang-ABCA and Allen WMB, embeddings from whole recordings, base (95M) and large

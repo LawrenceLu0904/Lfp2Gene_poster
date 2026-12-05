@@ -2,10 +2,11 @@
 % Size: NeurIPS 2026 workshop posters are "61 cm (W) x 85 cm (H) Portrait format" and "Do not print your poster
 % larger than what is listed here" (neurips.cc/Conferences/2026/PosterInstructions, read 2026-12-05). The first
 % version (commit 05bfad4) was 120 x 80 cm landscape.
-% Content (Lawrence + advisor, 2026-12-05): left column = the camera-ready paper (method, Figure 2a, Table 1, one CCA
-% sentence); right column = three newer results (radius, training compute, registration error), re-plotted for the
-% poster in lfp2gene/lab/2026-12-05_poster_figures/ (make_poster_figs.py; numbers in figs/poster_numbers.csv).
-% Paper Figure 3, the CCA tables and the two supplementary figures are left out.
+% Content (Lawrence + advisor, 2026-12-05): left column = the camera-ready paper (method, Figure 2a, Table 1); right
+% column = the paper's CCA / PLS matrices (supp. figure), then two newer results (radius, training compute), re-plotted
+% for the poster in lfp2gene/lab/2026-12-05_poster_figures/ (make_poster_figs.py; numbers in figs/poster_numbers.csv).
+% The registration-error figure was dropped (Lawrence: "its a bit weak"). Paper Figure 3, Table 2 and the insertion /
+% CCA-on-the-brain figures are left out.
 % Layout: Gemini beamerposter theme (https://github.com/anishathalye/gemini) with the NYU colour theme,
 % taken from the LFPformer poster template (github.com/subro608/lfpformer_poster).
 
@@ -131,7 +132,7 @@
   \vspace{-1.6ex}
   \begin{itemize}
     \item The pre-trained \ENC{} reaches global $r$ \textbf{0.608}, against 0.455 for the \PSD{} and 0.528 for the best encoder trained on the genes. With random weights the same architecture reaches 0.483, so the gain comes from pretraining on LFP.
-    \item Local $r$ is only 0.092, though the target varies reproducibly within regions (split-half 0.78). With region means removed, CCA still finds more shared structure for the encoder than for the log-PSD (0.38 vs 0.28).
+    \item Local $r$ is only 0.092, although the target varies reproducibly within regions (split-half 0.78 at 400~µm). The encoder recovers regional signatures far better than variation within a region.
   \end{itemize}
 \end{block}
 
@@ -161,8 +162,19 @@
 \end{column}
 \separatorcolumn
 
-% ------------------------------------------------------------------ column 2: new since the paper
+% ------------------------------------------------------------------ column 2: shared structure (paper), then new results
 \begin{column}{\colwidth}
+
+\begin{block}{Structure Shared with Genes}
+  \centering
+  \includegraphics[width=\linewidth]{figures/poster_ccapls.pdf}
+  \raggedright
+  \vspace{-1.6ex}
+  \begin{itemize}
+    \item CCA and PLS between LFP and genes, 50 principal components per side, fit on training mice and scored on held-out ones. The \ENC{} exceeds the \PSD{} on every component with both methods; off-diagonal values stay below 0.25.
+    \item CCA and PLS find the same five dimensions in a different order (c). True CCF coordinates reach 0.97, 0.94, 0.87, because the target is an atlas lookup of position; with region means removed, the encoder still shares more than the log-PSD (0.38 vs 0.28).
+  \end{itemize}
+\end{block}
 
 \begin{block}{\NEW Accuracy Against Sphere Radius}
   {\footnotesize New since the paper: 477 genes shared by both atlases, whole-recording embeddings, base (95M) and large (318M) encoders, 34 held-out mice; bars: middle 95\% of reshuffles of the mice.\par}
@@ -183,17 +195,6 @@
   \vspace{-1.6ex}
   \begin{itemize}
     \item Over six checkpoints (400~µm), global $r$ stays flat while local $r$ rises by +0.022 per 10$\times$ training FLOPs, from 14\% to 18\% of a second Zhuang brain. {\footnotesize *1M: partial run.}
-  \end{itemize}
-\end{block}
-
-\begin{block}{\NEW Correcting a Registration Error}
-  \centering
-  \includegraphics[width=\linewidth]{figures/poster_regerror.pdf}
-  \raggedright
-  \vspace{-1.6ex}
-  \begin{itemize}
-    \item The atlas is read at a position shifted along the probe by a known error, then corrected from that believed position with or without the LFP (weight fitted on held-out training mice; 0 unless reliable).
-    \item At an 800~µm error the LFP adds +0.07 global $r$ beyond the believed position (0.69 vs 0.62). It adds nothing for errors of 100--400~µm or for local $r$: one channel's LFP locates it only to about a millimetre.
   \end{itemize}
 \end{block}
 
