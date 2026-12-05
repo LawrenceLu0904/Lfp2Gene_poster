@@ -23,7 +23,7 @@ and has been replaced. The venue's own print ordering for Sydney closed on 16 No
 ## Content
 
 Left column: the camera-ready paper (`NeurIPs-Workshop/LFP2GENE_workshop_final.tex`). Right column: the paper's
-CCA / PLS figure (supplementary), then two results from after the paper, chosen with the advisor on 2026-12-05. A
+CCA / PLS components on the brain (supplementary, encoder), then two results from after the paper, chosen with the advisor on 2026-12-05. A
 third new result (correcting a registration error) was dropped as too weak. Paper Figure 3, Table 2 and the
 supplementary insertion / CCA-on-the-brain figures are left out for space.
 
@@ -32,7 +32,7 @@ supplementary insertion / CCA-on-the-brain figures are left out for space.
 | Overview, Method | `lfp2gene_pipeline.pdf` | paper Fig. 1, Sections 1-2 |
 | Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3 |
 | All Representations Compared | (table) | paper Table 1 |
-| Structure Shared with Genes | `poster_ccapls.pdf` | paper supp. figure (CCA / PLS matrices), redrawn in one row from the same projections; CCF and region-removed numbers from Section 3 / Table 2 |
+| Structure Shared with Genes | `poster_brainmaps.pdf` | paper supp. figures (CCA / PLS components on the brain), encoder only: CCA 1-5 over the matching PLS components (1, 3, 2, 6, 4, sign-matched), same cube scores; CCF and region-removed numbers from Section 3 / Table 2 |
 | NEW Accuracy Against Sphere Radius | `poster_radius.pdf` | `lfp2gene/lab/2026-11-23_location_baseline/` (D13 / D14) |
 | NEW Scaling With Training Compute | `poster_compute.pdf` | `lfp2gene/lab/2026-11-25_training_flops/` (D15) |
 | Conclusions | | paper + the two new results |

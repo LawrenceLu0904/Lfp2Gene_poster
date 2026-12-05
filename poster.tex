@@ -3,7 +3,7 @@
 % larger than what is listed here" (neurips.cc/Conferences/2026/PosterInstructions, read 2026-12-05). The first
 % version (commit 05bfad4) was 120 x 80 cm landscape.
 % Content (Lawrence + advisor, 2026-12-05): left column = the camera-ready paper (method, Figure 2a, Table 1); right
-% column = the paper's CCA / PLS matrices (supp. figure), then two newer results (radius, training compute), re-plotted
+% column = the paper's CCA / PLS components on the brain (encoder, supp. figures), then two newer results (radius, training compute), re-plotted
 % for the poster in lfp2gene/lab/2026-12-05_poster_figures/ (make_poster_figs.py; numbers in figs/poster_numbers.csv).
 % The registration-error figure was dropped (Lawrence: "its a bit weak"). Paper Figure 3, Table 2 and the insertion /
 % CCA-on-the-brain figures are left out.
@@ -167,12 +167,12 @@
 
 \begin{block}{Structure Shared with Genes}
   \centering
-  \includegraphics[width=\linewidth]{figures/poster_ccapls.pdf}
+  \includegraphics[width=\linewidth]{figures/poster_brainmaps.pdf}
   \raggedright
   \vspace{-1.6ex}
   \begin{itemize}
-    \item CCA and PLS between LFP and genes, 50 principal components per side, fit on training mice and scored on held-out ones. The \ENC{} exceeds the \PSD{} on every component with both methods; off-diagonal values stay below 0.25.
-    \item CCA and PLS find the same five dimensions in a different order (c). True CCF coordinates reach 0.97, 0.94, 0.87, because the target is an atlas lookup of position; with region means removed, the encoder still shares more than the log-PSD (0.38 vs 0.28).
+    \item The encoder's first five CCA components and the matching PLS ones, held-out mice: where probes sample the brain, LFP scores follow gene scores.
+    \item The \ENC{} exceeds the \PSD{} on every component (CCA 0.87--0.65 vs 0.77--0.38), but true CCF coordinates reach 0.97, 0.94, 0.87; with region means removed, 0.38 vs 0.28.
   \end{itemize}
 \end{block}
 
