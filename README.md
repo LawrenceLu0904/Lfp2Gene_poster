@@ -30,8 +30,7 @@ supplementary insertion / CCA-on-the-brain figures are left out for space.
 | Block | Figure file | Source |
 |---|---|---|
 | Overview | | paper Section 1 |
-| LFPformer: A Pre-trained LFP Encoder | `poster_lfpformer.png` | LFPformer's architecture drawing (Dey, Lu et al., NeurIPS 2026; `/scratch/sd5963/lfpformer_poster/figures/model.png`): panel letter removed, "768-d" -> 1024-d (large encoder), its MaskPred-only scatter replaced by the LFP2Gene paper's embedding scatter under "+ distance loss"; text from the paper's appendix "Pretraining details" |
-| LFP2Gene: Decoding Genes | `poster_lfp2gene_atlas.png`, `poster_lfp2gene_decoder.png` | panels (a) and (c) of the paper's Fig. 1, letters removed; the decoder's input is LFPformer's trapezoid marked "frozen" |
+| From LFPformer to LFP2Gene | `lfp2gene_new.pdf` (repo root) | Lawrence's combined architecture figure (2026-12-05): (a) CCF bridge, (b) LFPformer, (c) MLP decoder; text from the paper's Section 2 and appendix "Pretraining details" |
 | Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3 |
 | All Representations Compared | (table) | paper Table 1 |
 | Structure Shared with Genes | `poster_brainmaps.pdf` | paper supp. figures (CCA / PLS components on the brain), encoder only: CCA 1-5 over the matching PLS components (1, 3, 2, 6, 4, sign-matched), same cube scores; CCF and region-removed numbers from Section 3 / Table 2 |

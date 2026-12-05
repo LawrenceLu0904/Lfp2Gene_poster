@@ -109,38 +109,24 @@
 \begin{column}{\colwidth}
 
 \begin{block}{Overview}
-  \textbf{Question.} Does LFP carry information about the genes of nearby cells?
+  \textbf{Question.} LFPs arise from the currents of the cells around an electrode. Do LFP representations carry information about the genes those cells express?
 
-  \textbf{Approach.} No dataset measures LFP and spatial transcriptomics in one animal, but IBL channels and Allen MERFISH cells share CCFv3 coordinates.
+  \textbf{Approach.} No dataset measures LFP and spatial transcriptomics in one animal, but IBL Neuropixels channels and Allen MERFISH cells share CCFv3 coordinates.
 \end{block}
 
-\begin{block}{LFPformer: A Pre-trained LFP Encoder}
+\begin{block}{From LFPformer to LFP2Gene}
   \centering
-  \includegraphics[width=\linewidth]{figures/poster_lfpformer.png}
+  \includegraphics[width=\linewidth]{lfp2gene_new.pdf}
   \raggedright
 
   \vspace{0.3ex}
-  Our LFP encoder (Dey et al., NeurIPS 2026): wav2vec~2.0 large from speech weights, pre-trained on 3-s LFP chunks of 76 mice with a masked contrastive loss and a distance loss on manipulator coordinates. No genes, histology or test mice.
-\end{block}
-
-\begin{block}{LFP2Gene: Decoding Genes}
-  \begin{minipage}[t]{0.12\linewidth}
-    \vspace{0pt}
-    \includegraphics[width=\linewidth]{figures/poster_lfp2gene_atlas.png}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.86\linewidth}
-    \vspace{0pt}
-    \raggedright
-    We pair each channel with the atlas cells around it (left). An MLP maps the channel's frozen LFPformer embedding to the mean expression of 1,122 genes in the MERFISH cells within 400~µm. \textbf{Test.} 34 held-out mice; \emph{global~$r$}: median over genes of the correlation across channels; \emph{local~$r$}: with region means removed.\par
-    \vspace{0.8ex}
-    \centering
-    \includegraphics[width=\linewidth]{figures/poster_lfp2gene_decoder.png}
-  \end{minipage}
+  \textbf{LFPformer (b)} (Dey et al., NeurIPS 2026): wav2vec~2.0 large from speech weights, pre-trained on 3-s LFP chunks of 76 mice with a masked contrastive loss and a distance loss on manipulator coordinates. No genes, histology or test mice.\\
+  \textbf{LFP2Gene (a,~c).} We pair each channel with the atlas cells around it (a). An MLP maps the frozen LFPformer embedding to the mean expression of 1,122 genes in the MERFISH cells within 400~µm (c). \textbf{Test.} 34 held-out mice; \emph{global~$r$}: median over genes of the correlation across channels; \emph{local~$r$}: with region means removed.
 \end{block}
 
 \begin{block}{Decoding Local Gene Expression}
   \centering
-  \includegraphics[width=0.75\linewidth, trim=0 152bp 0 0, clip]{figures/fig2_metrics.pdf}
+  \includegraphics[width=0.86\linewidth, trim=0 152bp 0 0, clip]{figures/fig2_metrics.pdf}
   \raggedright
   \vspace{-1.6ex}
   \begin{itemize}
@@ -151,7 +137,7 @@
 
 \begin{block}{All Representations Compared}
   \centering
-  \footnotesize
+  \small
   \begin{tabular}{llccc}
     \toprule
     Representation & Encoder training & Global $r$ & Local $r$ & $R^2$ \\
