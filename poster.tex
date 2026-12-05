@@ -204,14 +204,15 @@
   \end{itemize}
 \end{block}
 
-\begin{block}{Accuracy Against Sphere Radius}
-  {\footnotesize Since the paper: 477 shared genes, whole recordings, base 95M / large 318M encoders; bars: 95\% of mouse reshuffles.\par}
+\begin{block}{Predicting Cell-Type Composition}
+  {\footnotesize Since the paper: decoder on 5,322 cluster proportions, summed per level; 400~µm; bars: 95\% of mouse reshuffles.\par}
   \centering
-  \includegraphics[width=\linewidth]{figures/poster_radius.pdf}
+  \includegraphics[width=\linewidth]{figures/poster_celltype.pdf}
   \raggedright
   \vspace{-1.6ex}
   \begin{itemize}
-    \item The base encoder reaches 64--79\% of a second MERFISH atlas in global $r$ but only 17--22\% in local $r$; position alone is far below it in global $r$ (0.35 vs 0.59--0.61 at 400~µm) and level in local $r$.
+    \item Global $r$ falls from 0.50 (10 neurotransmitter types) to 0.26 (5,322 clusters), below each channel's true-region average (0.79 to 0.54; needs histology).
+    \item Local $r$ stays at 0.10--0.12 at every level, from 10 types down to 5,322 clusters.
   \end{itemize}
 \end{block}
 
@@ -227,7 +228,7 @@
 
 \begin{block}{Conclusions}
   \begin{itemize}
-    \item A pre-trained LFP encoder predicts atlas gene expression in held-out mice better than spectral features, gene-supervised encoders and position alone.
+    \item A pre-trained LFP encoder predicts atlas gene expression in held-out mice better than spectral features, gene-supervised encoders and position alone, and the same embeddings predict cell-type composition down to 5,322 clusters.
     \item Most of it is regional: local $r$ stays far below a second atlas, though it rises with training compute.
     \item The target is an atlas lookup of position, so molecular information and fine-scale anatomy cannot be separated.
   \end{itemize}
@@ -242,22 +243,12 @@
 \separatorcolumn
 \begin{column}{\dimexpr 2\colwidth + \sepwidth\relax}
   {\color{black}\rule{\linewidth}{1.5pt}}\\[0.8ex]
-  \begin{minipage}[t]{0.46\linewidth}
-    \centering
-    \qrpanel{globe}{Website}{https://lawrencelu0904.github.io/Lfp2Gene-page/}{lawrencelu0904.github.io/Lfp2Gene-page}\hfill
-    \qrpanel{github}{GitHub}{https://github.com/neuroinfolab/LFPformer}{neuroinfolab/LFPformer}\hfill
-    \qrpanel{huggingface}{Hugging Face}{https://huggingface.co/Shubhronyu}{huggingface.co/Shubhronyu}
-    % Lfp2Gene's own links, once github.com/LawrenceLu0904/Lfp2Gene and its Pages site are public:
-    % \qrpanel{github}{Code}{https://github.com/LawrenceLu0904/Lfp2Gene}{LawrenceLu0904/Lfp2Gene}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.51\linewidth}
-    \raggedright\small
-    \textbf{On the left:} our project website; code and weights of LFPformer (Dey et al., NeurIPS 2026).\\[0.6ex]
-    \footnotesize
-    Supported by NIMH R00MH128772 and the NYU Google Cloud Platform for Research Grants Program (GCP Research Award RD157). We thank NYU High Performance Computing.\\[0.4ex]
-    \scriptsize
-    Dey et al., NeurIPS 2026 $\cdot$ He et al., NeurIPS 2025 $\cdot$ Baevski et al., NeurIPS 2020 $\cdot$ Zhang et al., Nature 2023 $\cdot$ Yao et al., Nature 2023 $\cdot$ Wang et al., Cell 2020 $\cdot$ IBL, eLife 2021 $\cdot$ Wang, Béïque \& Naud, bioRxiv 2025.
-  \end{minipage}
+  \raggedright\small
+  \textbf{Project page:} lawrencelu0904.github.io/Lfp2Gene-page \quad $\cdot$ \quad \textbf{Encoder:} LFPformer (Dey et al., NeurIPS 2026)\\[0.5ex]
+  \footnotesize
+  Supported by NIMH R00MH128772 and the NYU Google Cloud Platform for Research Grants Program (GCP Research Award RD157). We thank NYU High Performance Computing.\\[0.3ex]
+  \scriptsize
+  Dey et al., NeurIPS 2026 $\cdot$ He et al., NeurIPS 2025 $\cdot$ Baevski et al., NeurIPS 2020 $\cdot$ Zhang et al., Nature 2023 $\cdot$ Yao et al., Nature 2023 $\cdot$ Wang et al., Cell 2020 $\cdot$ IBL, eLife 2021 $\cdot$ Wang, Béïque \& Naud, bioRxiv 2025.
 \end{column}
 \separatorcolumn
 \end{columns}

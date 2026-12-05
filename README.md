@@ -23,7 +23,7 @@ and has been replaced. The venue's own print ordering for Sydney closed on 16 No
 ## Content
 
 Left column: the camera-ready paper (`NeurIPs-Workshop/LFP2GENE_workshop_final.tex`). Right column: the paper's
-Figure 3 (CCA components), then two results from after the paper, chosen with the advisor on 2026-12-05. A third
+Figure 3 (CCA components), then two results from after the paper (cell types, compute), chosen with the advisor on 2026-12-05. A third
 new result (correcting a registration error) was dropped as too weak. Table 2 and the supplementary figures are left
 out for space.
 
@@ -34,7 +34,7 @@ out for space.
 | Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3 |
 | All Representations Compared | (table) | paper Table 1 |
 | Structure Shared with Genes | `fig3_interpret.pdf` | paper Fig. 3, unchanged (95% of the column width); CCF and region-removed numbers from Section 3 / Table 2 |
-| Accuracy Against Sphere Radius | `poster_radius.pdf` | `lfp2gene/lab/2026-11-23_location_baseline/` (D13 / D14) |
+| Predicting Cell-Type Composition | `poster_celltype.pdf` | `lfp2gene/lab/2026-11-19_scale_leave_region_out/` (R1, no-cut split, 400 um, 5 taxonomy levels; large 35k = the paper's encoder, base 301K, region average of the true region). Replaced the sphere-radius figure on 2026-12-05 |
 | Scaling With Training Compute | `poster_compute.pdf` | `lfp2gene/lab/2026-11-25_training_flops/` (D15) |
 | Conclusions | | paper + the two new results |
 
@@ -59,9 +59,8 @@ Overleaf: upload the folder and choose XeLaTeX (Menu → Settings → Compiler) 
 
 ## Open items
 
-- QR codes: Website = the project page (lawrencelu0904.github.io/Lfp2Gene-page, since 2026-12-05); GitHub and
-  Hugging Face = LFPformer's code and weights. All three decoded from the PDF and checked. Lfp2Gene's own code
-  repo still returns 404; a commented `\qrpanel` line in the QR strip is ready for when it is public.
+- QR codes removed 2026-12-05 (Lawrence: not needed); the bottom strip names the project page and the encoder
+  in text.
 
 ## Credits
 
