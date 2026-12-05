@@ -52,6 +52,9 @@ make            # tectonic (XeTeX); on Torch: /scratch/sd5963/conda_envs/tex/bin
 TECTONIC_CACHE_DIR=/scratch/pl2820/.cache/tectonic make TECTONIC=/scratch/sd5963/conda_envs/tex/bin/tectonic
 ```
 
+Preview for this README: `pdftoppm -png -r 120 -singlefile poster.pdf poster_preview` (2882 × 4016 px). The PDF
+itself is vector (text, header bar) plus images at 200+ ppi; a lower-dpi preview only looks blurry on GitHub.
+
 Overleaf: upload the folder and choose XeLaTeX (Menu → Settings → Compiler) for the same output as `make`.
 
 ## Open items
