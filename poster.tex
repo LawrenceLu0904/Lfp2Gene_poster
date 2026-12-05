@@ -109,30 +109,30 @@
 \begin{column}{\colwidth}
 
 \begin{block}{Overview}
-  \textbf{Question.} Local field potentials (LFPs) arise from the currents of the cells around an electrode. Do representations learned from LFP carry information about the genes those cells express?
+  \textbf{Question.} LFPs arise from the currents of the cells around an electrode. Do LFP representations carry information about the genes those cells express?
 
-  \textbf{Approach.} No dataset measures LFP and spatial transcriptomics in the same animal, but IBL Neuropixels channels and Allen MERFISH cells share CCFv3 coordinates. We pair each channel with the atlas cells around it and decode their mean expression from a frozen pre-trained LFP encoder in held-out mice.
+  \textbf{Approach.} No dataset measures LFP and spatial transcriptomics in the same animal, but IBL Neuropixels channels and Allen MERFISH cells share CCFv3 coordinates. We pair each channel with the atlas cells around it.
 \end{block}
 
-\begin{block}{Method}
+\begin{block}{From LFPformer to LFP2Gene}
   \centering
-  \includegraphics[width=\linewidth]{figures/lfp2gene_pipeline.pdf}
+  \includegraphics[width=\linewidth]{figures/poster_method.png}
   \raggedright
 
   \vspace{0.3ex}
-  \textbf{Target.} Mean log expression of 1,122 genes over the Zhuang-ABCA MERFISH cells within 400~µm of each channel: the typical tissue at that coordinate, not the recorded mouse.
-  \textbf{Encoder.} LFPformer (wav2vec~2.0), pre-trained on LFP from 76 mice; frozen, never sees genes.
-  \textbf{Test.} MLP decoder, 34 held-out mice (33,633 channels). \emph{Global~$r$}: median over genes of the correlation across channels; \emph{local~$r$}: the same after removing each region's mean, so a region-only model scores 0.
+  \textbf{LFPformer (b)} (Dey et al., NeurIPS 2026): wav2vec~2.0 large, pre-trained from a speech checkpoint on 3-s single-channel LFP from 76 mice with the masked contrastive loss plus one distance loss that pulls together channels close on the insertion line (manipulator log). No genes, histology or test mice.
+  \\\textbf{LFP2Gene (a,~c).} An MLP maps the frozen embedding to the mean expression of 1,122 genes in MERFISH cells within 400~µm: atlas tissue at that point, not the recorded mouse.
+  \textbf{Test.} 34 held-out mice. \emph{Global~$r$}: median over genes of the correlation across channels; \emph{local~$r$}: with region means removed.
 \end{block}
 
 \begin{block}{Decoding Local Gene Expression}
   \centering
-  \includegraphics[width=0.86\linewidth, trim=0 152bp 0 0, clip]{figures/fig2_metrics.pdf}
+  \includegraphics[width=0.80\linewidth, trim=0 152bp 0 0, clip]{figures/fig2_metrics.pdf}
   \raggedright
   \vspace{-1.6ex}
   \begin{itemize}
-    \item The pre-trained \ENC{} reaches global $r$ \textbf{0.608}, against 0.455 for the \PSD{} and 0.528 for the best encoder trained on the genes. With random weights the same architecture reaches 0.483, so the gain comes from pretraining on LFP.
-    \item Local $r$ is only 0.092, although the target varies reproducibly within regions (split-half 0.78 at 400~µm). The encoder recovers regional signatures far better than variation within a region.
+    \item The pre-trained \ENC{} reaches global $r$ \textbf{0.608}, against 0.455 for the \PSD{}, 0.528 for the best encoder trained on the genes and 0.483 for the same architecture with random weights.
+    \item Local $r$ is only 0.092, although the target varies reproducibly within regions (split-half 0.78 at 400~µm).
   \end{itemize}
 \end{block}
 
@@ -156,7 +156,7 @@
 
   \vspace{0.4ex}
   \raggedright\footnotesize
-  1,122 genes, 400~µm; $R^2$: median over genes. Gene-supervised encoders were trained on the genes, then frozen; all use the same decoder.
+  1,122 genes, 400~µm; $R^2$: median over genes; every encoder frozen, same decoder.
 \end{block}
 
 \end{column}

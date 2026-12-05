@@ -8,7 +8,7 @@ Poster for **LFP2Gene: Recovering Local Molecular Composition from Local Field P
 - `poster.tex`: poster source, **61 × 85 cm portrait** (2 columns + a QR strip)
 - `poster.pdf`: compiled poster (page size checked: 61.0 × 85.0 cm)
 - `figures/`: the camera-ready paper's figures, copied unchanged as vector PDFs from
-  `NeurIPs-Workshop/Main-Camera-ready-figures/`, plus three poster figures (`poster_*.pdf`, below)
+  `NeurIPs-Workshop/Main-Camera-ready-figures/`, plus the poster figures (`poster_*`, below)
 - `logos/`, `fonts/Roboto/`, `beamertheme*.sty`, `Makefile`: from the LFPformer poster template
   (github.com/subro608/lfpformer_poster)
 
@@ -29,7 +29,7 @@ supplementary insertion / CCA-on-the-brain figures are left out for space.
 
 | Block | Figure file | Source |
 |---|---|---|
-| Overview, Method | `lfp2gene_pipeline.pdf` | paper Fig. 1, Sections 1-2 |
+| Overview, From LFPformer to LFP2Gene | `poster_method.png` | paper Fig. 1 with panel (b) replaced by LFPformer's architecture drawing (`/scratch/sd5963/lfpformer_poster/figures/model.png`, Dey et al.): "768-d" relabelled 1024-d (large encoder), its MaskPred-only scatter replaced by the paper's embedding scatter under "+ distance loss"; Sections 1-2 and appendix "Pretraining details" |
 | Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3 |
 | All Representations Compared | (table) | paper Table 1 |
 | Structure Shared with Genes | `poster_brainmaps.pdf` | paper supp. figures (CCA / PLS components on the brain), encoder only: CCA 1-5 over the matching PLS components (1, 3, 2, 6, 4, sign-matched), same cube scores; CCF and region-removed numbers from Section 3 / Table 2 |
