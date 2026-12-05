@@ -35,7 +35,7 @@ supplementary insertion / CCA-on-the-brain figures are left out for space.
 | Structure Shared with Genes | `poster_ccapls.pdf` | paper supp. figure (CCA / PLS matrices), redrawn in one row from the same projections; CCF and region-removed numbers from Section 3 / Table 2 |
 | NEW Accuracy Against Sphere Radius | `poster_radius.pdf` | `lfp2gene/lab/2026-11-23_location_baseline/` (D13 / D14) |
 | NEW Scaling With Training Compute | `poster_compute.pdf` | `lfp2gene/lab/2026-11-25_training_flops/` (D15) |
-| Conclusions | | paper + the three new results |
+| Conclusions | | paper + the two new results |
 
 The `poster_*.pdf` figures are re-plots of saved numbers (nothing refit), made by
 `lfp2gene/lab/2026-12-05_poster_figures/make_poster_figs.py` in the paper's colours and sized for one poster
