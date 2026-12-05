@@ -94,8 +94,38 @@
 % ====================
 % Logos
 % ====================
-\logoleft{\includegraphics[height=3.0cm]{logos/NYU_neuroinfo_logo.png}}
-\logoright{\includegraphics[height=3.0cm]{logos/NYU_langone.png}}
+% Heights give both logos ~3.6 cm of visible ink (left image is 93% ink vertically, right 85%), a little taller
+% than the two title lines, which they are centred on (headline override below; the theme file is unchanged).
+\logoleft{\includegraphics[height=3.9cm]{logos/NYU_neuroinfo_logo.png}}
+\logoright{\includegraphics[height=4.25cm]{logos/NYU_langone.png}}
+
+% Headline: logos vertically centred on the title lines (the theme centres them on title + authors + affiliations),
+% equal-width logo boxes on both sides so the title stays centred on the page.
+\newlength{\logomargin}\setlength{\logomargin}{1.8cm}
+\newlength{\logoboxwidth}\setlength{\logoboxwidth}{10cm}
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth]{headline}
+    \vskip5ex
+    \usebeamerfont{headline}%
+    \makebox[\paperwidth]{%
+      \hspace*{\logomargin}%
+      \parbox[c]{\logoboxwidth}{\raggedright\insertlogoleft}%
+      \hfill
+      \parbox[c]{\dimexpr\paperwidth-2\logomargin-2\logoboxwidth\relax}{\centering
+        \usebeamerfont{headline title}\usebeamercolor[fg]{headline title}\inserttitle}%
+      \hfill
+      \parbox[c]{\logoboxwidth}{\raggedleft\insertlogoright}%
+      \hspace*{\logomargin}}\par
+    \vskip1.2cm                                 % title-to-author gap, as in the theme's layout
+    {\centering\usebeamerfont{headline author}\usebeamercolor[fg]{headline author}\insertauthor\par}
+    \vskip1ex
+    {\centering\usebeamerfont{headline institute}\usebeamercolor[fg]{headline institute}\insertinstitute\par}
+    \vskip3ex
+    \ifbeamercolorempty[bg]{headline rule}{}{%
+      \begin{beamercolorbox}[wd=\paperwidth,colsep=0.5ex]{headline rule}\end{beamercolorbox}%
+    }
+  \end{beamercolorbox}%
+}
 
 % ====================
 % Body
