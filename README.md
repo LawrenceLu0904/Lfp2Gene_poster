@@ -34,15 +34,16 @@ out for space.
 | Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3 |
 | All Representations Compared | (table) | paper Table 1 |
 | Structure Shared with Genes | `fig3_interpret.pdf` | paper Fig. 3, unchanged (95% of the column width); CCF and region-removed numbers from Section 3 / Table 2 |
-| Predicting Cell-Type Composition | `poster_celltype.pdf` | `lfp2gene/lab/2026-11-19_scale_leave_region_out/` (R1, no-cut split, 400 um, 5 taxonomy levels; large 35k = the paper's encoder, base 301K, region average of the true region). Replaced the sphere-radius figure on 2026-12-05 |
+| Predicting Cell-Type Composition | `poster_celltype_baselines.pdf` | `lfp2gene/lab/2026-12-05_celltype_baselines/` (Table 1 for cell types: Table 1's seven representations, channels, 34 test mice and MLP decoder, on 5,322 cluster proportions at 400 um, summed to 5 taxonomy levels; region average of the true region for reference). Replaced the sphere-radius figure on 2026-12-05, then the R1 encoder-only plot (`poster_celltype.pdf`) the same day |
 | Scaling With Training Compute | `poster_compute.pdf` | `lfp2gene/lab/2026-11-25_training_flops/` (D15) |
 | Conclusions | | paper + the two new results |
 
-The `poster_*.pdf` figures are re-plots of saved numbers (nothing refit), made by
-`lfp2gene/lab/2026-12-05_poster_figures/make_poster_figs.py` in the paper's colours and sized for one poster
-column; every plotted value is in that folder's `figs/poster_numbers.csv`. The new results differ from the paper's
-setting: 477 genes shared by Zhuang-ABCA and Allen WMB, embeddings from whole recordings, base (95M) and large
-(318M) ManipDistc encoders; the poster says so in the first new block.
+The `poster_*.pdf` figures are made by `lfp2gene/lab/2026-12-05_poster_figures/make_poster_figs.py` in the paper's
+colours and sized for one poster column; every plotted value is in that folder's `figs/poster_numbers.csv`. The
+compute figure re-plots saved numbers in a setting that differs from the paper's: 477 genes shared by Zhuang-ABCA and
+Allen WMB, embeddings from whole recordings, base (95M) and large (318M) ManipDistc encoders. The cell-type figure
+comes from a new run (`lfp2gene/lab/2026-12-05_celltype_baselines/`) in the paper's own setting: Table 1's
+embeddings, channels and decoder, with cell-type proportions as the target.
 
 ## Build
 

@@ -205,14 +205,14 @@
 \end{block}
 
 \begin{block}{Predicting Cell-Type Composition}
-  {\footnotesize Since the paper: decoder on 5,322 cluster proportions, summed per level; 400~µm; bars: 95\% of mouse reshuffles.\par}
+  {\footnotesize Since the paper: Table 1's inputs and decoder on 5,322 cluster proportions (400~µm), summed per level; 95\% bars.\par}
   \centering
-  \includegraphics[width=\linewidth]{figures/poster_celltype.pdf}
+  \includegraphics[width=\linewidth]{figures/poster_celltype_baselines.pdf}
   \raggedright
   \vspace{-1.6ex}
   \begin{itemize}
-    \item Global $r$ falls from 0.50 (10 neurotransmitter types) to 0.26 (5,322 clusters), below each channel's true-region average (0.79 to 0.54; needs histology).
-    \item Local $r$ stays at 0.10--0.12 at every level, from 10 types down to 5,322 clusters.
+    \item Global $r$: \LG{} is highest at every level (0.53 to 0.26), AnyNet next (0.41 to 0.20); the true-region average, which needs histology, reaches 0.79 to 0.54.
+    \item Local $r$: \LG{} is highest from subclass to cluster (0.09 vs at most 0.07); at the 10 neurotransmitter types log PSD is higher (0.08 vs 0.06).
   \end{itemize}
 \end{block}
 
@@ -228,7 +228,7 @@
 
 \begin{block}{Conclusions}
   \begin{itemize}
-    \item A pre-trained LFP encoder predicts atlas gene expression in held-out mice better than spectral features, gene-supervised encoders and position alone, and the same embeddings predict cell-type composition down to 5,322 clusters.
+    \item A pre-trained LFP encoder predicts atlas gene expression in held-out mice better than spectral features, gene-supervised encoders and position alone, and leads on cell types down to 5,322 clusters.
     \item Most of it is regional: local $r$ stays far below a second atlas, though it rises with training compute.
     \item The target is an atlas lookup of position, so molecular information and fine-scale anatomy cannot be separated.
   \end{itemize}
