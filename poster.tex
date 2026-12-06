@@ -47,14 +47,14 @@
 \newcommand{\LG}{\textbf{LFP2Gene}}
 \newcommand{\NEW}{\textcolor{encoder}{\textbf{\small NEW}}~}
 
-% QR code with its icon, label and short url to the right: {icon}{label}{url}{short url}
-\newcommand{\qrrow}[4]{%
-  \begin{tabular}{@{}c@{\hspace{0.5em}}l@{}}
-    \raisebox{-0.5\height}{\qrcode[height=2.4cm,level=L]{#3}} &
-    \begin{tabular}[c]{@{}l@{}}
-      \raisebox{-0.25em}{\includegraphics[height=1.2em]{logos/icons/#1.pdf}}~\textbf{\small #2}\\[0.2ex]
-      {\scriptsize #4}
-    \end{tabular}
+% QR code with its label and short url to the right, the text block centred on the code and
+% label and url sharing one left edge: {label}{url}{short url}
+\newcommand{\qrrow}[3]{%
+  \begin{minipage}[c]{2.4cm}\qrcode[height=2.4cm,level=L]{#2}\end{minipage}%
+  \hspace{0.6em}%
+  \begin{tabular}[c]{@{}l@{}}
+    {\small\textbf{#1}}\\[0.2ex]
+    {\footnotesize #3}
   \end{tabular}}
 
 % QR code with an icon and label underneath: {icon}{label}{url}{short url}
@@ -258,8 +258,8 @@
 \begin{column}{\dimexpr 2\colwidth + \sepwidth\relax}
   {\color{black}\rule{\linewidth}{1.5pt}}\\[0.4ex]
   \begin{minipage}[c]{0.44\linewidth}
-    \qrrow{globe}{LFP2Gene}{https://lawrencelu0904.github.io/Lfp2Gene-page/}{lawrencelu0904.github.io/Lfp2Gene-page}\hfill
-    \qrrow{globe}{LFPformer}{https://neuroinformaticslab.com/lfpformer/}{neuroinformaticslab.com/lfpformer}
+    \qrrow{LFP2Gene}{https://neuroinformaticslab.com/lfp2gene/}{neuroinformaticslab.com/lfp2gene}\hfill
+    \qrrow{LFPformer}{https://neuroinformaticslab.com/lfpformer/}{neuroinformaticslab.com/lfpformer}
   \end{minipage}\hfill
   \begin{minipage}[c]{0.54\linewidth}
   \raggedright

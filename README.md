@@ -60,10 +60,10 @@ Overleaf: upload the folder and choose XeLaTeX (Menu → Settings → Compiler) 
 
 ## Open items
 
-- Bottom strip (2026-12-06, Lawrence): two QR codes, the LFP2Gene project page
-  (https://lawrencelu0904.github.io/Lfp2Gene-page/) and LFPformer (https://neuroinformaticslab.com/lfpformer/, the
-  lab address that redirects to lfpformer-nyu.vercel.app, as in the LFPformer team's own posts), then the funding line
-  and the references. Codes are 2.4 cm, error-correction level L (fewer, larger modules); both decode to their URLs
+- Bottom strip (2026-12-06, Lawrence): two QR codes, LFP2Gene
+  (https://neuroinformaticslab.com/lfp2gene/, the lab address that redirects to lawrencelu0904.github.io/Lfp2Gene-page)
+  and LFPformer (https://neuroinformaticslab.com/lfpformer/, which redirects to lfpformer-nyu.vercel.app), then the
+  funding line and the references. Each code has its name and short url to its right, centred on the code. Codes are 2.4 cm, error-correction level L (fewer, larger modules); both decode to their URLs
   (OpenCV, from a 300 dpi render of poster.pdf). To make room: fig2 width 0.845, fig3 0.94, tighter rule spacing.
   The earlier QR row (website, LFPformer GitHub, Hugging Face) was removed on 2026-12-05.
 
