@@ -30,7 +30,7 @@ out for space.
 | Block | Figure file | Source |
 |---|---|---|
 | Overview | | paper Section 1 |
-| From LFPformer to LFP2Gene | `lfp2gene_new.pdf` (repo root) | Lawrence's combined architecture figure (2026-12-05): (a) CCF bridge, (b) LFPformer, (c) MLP decoder; text from the paper's Section 2 and appendix "Pretraining details" |
+| From LFPformer to LFP2Gene | `lfp2gene_new.pdf` (repo root) | Lawrence's combined architecture figure (2026-12-05): (a) CCF bridge, (b) LFPformer, (c) MLP decoder; text from the paper's Section 2 and appendix "Pretraining details". Two labels corrected in the PDF itself on 2026-12-06 (embedding "768-d" to "1024-d", PCA panel "MaskPred" to "LFPformer"): the old text was removed and the new text drawn in TeX Gyre Heros (the Helvetica clone), because the embedded Helvetica subset lacks the glyphs. The figure's source file still has the old labels |
 | Decoding Local Gene Expression | `fig2_metrics.pdf`, panel (a) only (clipped) | paper Fig. 2, Section 3 |
 | All Representations Compared | (table) | paper Table 1 |
 | Structure Shared with Genes | `fig3_interpret.pdf` | paper Fig. 3, unchanged (95% of the column width); CCF and region-removed numbers from Section 3 / Table 2 |
