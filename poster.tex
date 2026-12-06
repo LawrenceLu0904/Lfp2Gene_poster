@@ -47,10 +47,20 @@
 \newcommand{\LG}{\textbf{LFP2Gene}}
 \newcommand{\NEW}{\textcolor{encoder}{\textbf{\small NEW}}~}
 
+% QR code with its icon, label and short url to the right: {icon}{label}{url}{short url}
+\newcommand{\qrrow}[4]{%
+  \begin{tabular}{@{}c@{\hspace{0.5em}}l@{}}
+    \raisebox{-0.5\height}{\qrcode[height=2.4cm,level=L]{#3}} &
+    \begin{tabular}[c]{@{}l@{}}
+      \raisebox{-0.25em}{\includegraphics[height=1.2em]{logos/icons/#1.pdf}}~\textbf{\small #2}\\[0.2ex]
+      {\scriptsize #4}
+    \end{tabular}
+  \end{tabular}}
+
 % QR code with an icon and label underneath: {icon}{label}{url}{short url}
 \newcommand{\qrpanel}[4]{%
-  \begin{minipage}[t]{0.32\linewidth}\centering
-    \qrcode[height=2.5cm]{#3}\\[0.5ex]
+  \begin{minipage}[t]{0.48\linewidth}\centering\vspace{0pt}
+    \qrcode[height=3.2cm]{#3}\\[0.5ex]
     \raisebox{-0.25em}{\includegraphics[height=1.2em]{logos/icons/#1.pdf}}~\textbf{\small #2}\\[-0.3ex]
     {\scriptsize #4}
   \end{minipage}}
@@ -156,7 +166,7 @@
 
 \begin{block}{Decoding Local Gene Expression}
   \centering
-  \includegraphics[width=0.855\linewidth, trim=0 152bp 0 0, clip]{figures/fig2_metrics.pdf}
+  \includegraphics[width=0.845\linewidth, trim=0 152bp 0 0, clip]{figures/fig2_metrics.pdf}
   \raggedright
   \vspace{-1.6ex}
   \begin{itemize}
@@ -200,7 +210,7 @@
 
 \begin{block}{Structure Shared with Genes}
   \centering
-  \includegraphics[width=0.95\linewidth]{figures/fig3_interpret.pdf}
+  \includegraphics[width=0.94\linewidth]{figures/fig3_interpret.pdf}
   \raggedright
   \vspace{-1.2ex}
   \begin{itemize}
@@ -246,15 +256,21 @@
 \begin{columns}[t]
 \separatorcolumn
 \begin{column}{\dimexpr 2\colwidth + \sepwidth\relax}
-  {\color{black}\rule{\linewidth}{1.5pt}}\\[0.8ex]
+  {\color{black}\rule{\linewidth}{1.5pt}}\\[0.4ex]
+  \begin{minipage}[c]{0.44\linewidth}
+    \qrrow{globe}{LFP2Gene}{https://lawrencelu0904.github.io/Lfp2Gene-page/}{lawrencelu0904.github.io/Lfp2Gene-page}\hfill
+    \qrrow{globe}{LFPformer}{https://neuroinformaticslab.com/lfpformer/}{neuroinformaticslab.com/lfpformer}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.54\linewidth}
   \raggedright
   \footnotesize
   Supported by NIMH R00MH128772 and the NYU Google Cloud Platform for Research Grants Program (GCP Research Award RD157). We thank NYU High Performance Computing.\\[0.3ex]
   \scriptsize
   Dey et al., NeurIPS 2026 $\cdot$ He et al., NeurIPS 2025 $\cdot$ Baevski et al., NeurIPS 2020 $\cdot$ Zhang et al., Nature 2023 $\cdot$ Yao et al., Nature 2023 $\cdot$ Wang et al., Cell 2020 $\cdot$ IBL, eLife 2021 $\cdot$ Wang, Béïque \& Naud, bioRxiv 2025.
+  \end{minipage}
 \end{column}
 \separatorcolumn
 \end{columns}
-\vspace{0.8ex}
+\vspace{0.2ex}
 \end{frame}
 \end{document}

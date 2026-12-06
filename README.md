@@ -5,7 +5,7 @@ Poster for **LFP2Gene: Recovering Local Molecular Composition from Local Field P
 
 ![poster preview](poster_preview.png)
 
-- `poster.tex`: poster source, **61 × 85 cm portrait** (2 columns + a strip with funding and references)
+- `poster.tex`: poster source, **61 × 85 cm portrait** (2 columns + a strip with two QR codes, funding and references)
 - `poster.pdf`: compiled poster (page size checked: 61.0 × 85.0 cm)
 - `figures/`: the camera-ready paper's figures, copied unchanged as vector PDFs from
   `NeurIPs-Workshop/Main-Camera-ready-figures/`, plus the poster figures (`poster_*`, below)
@@ -60,8 +60,12 @@ Overleaf: upload the folder and choose XeLaTeX (Menu → Settings → Compiler) 
 
 ## Open items
 
-- QR codes removed 2026-12-05 (Lawrence: not needed); the project-page / encoder line was removed from the bottom
-  strip on 2026-12-06 (Lawrence), which now holds the funding line and the references only.
+- Bottom strip (2026-12-06, Lawrence): two QR codes, the LFP2Gene project page
+  (https://lawrencelu0904.github.io/Lfp2Gene-page/) and LFPformer (https://neuroinformaticslab.com/lfpformer/, the
+  lab address that redirects to lfpformer-nyu.vercel.app, as in the LFPformer team's own posts), then the funding line
+  and the references. Codes are 2.4 cm, error-correction level L (fewer, larger modules); both decode to their URLs
+  (OpenCV, from a 300 dpi render of poster.pdf). To make room: fig2 width 0.845, fig3 0.94, tighter rule spacing.
+  The earlier QR row (website, LFPformer GitHub, Hugging Face) was removed on 2026-12-05.
 
 ## Credits
 
