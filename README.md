@@ -5,7 +5,7 @@ Poster for **LFP2Gene: Recovering Local Molecular Composition from Local Field P
 
 ![poster preview](poster_preview.png)
 
-- `poster.tex`: poster source, **61 × 85 cm portrait** (2 columns + a QR strip)
+- `poster.tex`: poster source, **61 × 85 cm portrait** (2 columns + a strip with funding and references)
 - `poster.pdf`: compiled poster (page size checked: 61.0 × 85.0 cm)
 - `figures/`: the camera-ready paper's figures, copied unchanged as vector PDFs from
   `NeurIPs-Workshop/Main-Camera-ready-figures/`, plus the poster figures (`poster_*`, below)
@@ -60,8 +60,8 @@ Overleaf: upload the folder and choose XeLaTeX (Menu → Settings → Compiler) 
 
 ## Open items
 
-- QR codes removed 2026-12-05 (Lawrence: not needed); the bottom strip names the project page and the encoder
-  in text.
+- QR codes removed 2026-12-05 (Lawrence: not needed); the project-page / encoder line was removed from the bottom
+  strip on 2026-12-06 (Lawrence), which now holds the funding line and the references only.
 
 ## Credits
 
